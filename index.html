@@ -108,7 +108,7 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:14px}
 </div>
 </header>
 <nav><div class="scroll">
-<a href="#start">시작하기</a><a href="#world">세계</a><a href="#realm">경지</a><a href="#sect">세력</a><a href="#people">인물</a><a href="#place">장소</a><a href="#elixir">영약</a><a href="#art">무공</a><a href="#play">플레이 방법</a><a href="#words">용어집</a>
+<a href="#start">시작하기</a><a href="#world">세계</a><a href="#realm">경지</a><a href="#sect">세력</a><a href="#people">인물</a><a href="#place">장소</a><a href="#elixir">영약</a><a href="#art">무공</a><a href="#secret">기연</a><a href="#play">플레이 방법</a><a href="#words">용어집</a>
 </div></nav>
 
 <section id="start"><div class="wrap">
@@ -178,7 +178,14 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:14px}
 <h2>강호의 절기</h2>
 <p class="intro">검법은 검술, 신공·심법은 내공을 다루는 법, 경신법은 몸을 가볍게 움직이는 법, 장법·권법은 맨손 무술이에요. 이야기 속에서 누군가 이 무공을 펼치면 이 그림이 함께 떠요.</p>
 <div class="grid wide" id="arts"></div>
-<div class="card" id="kiyeon" style="margin-top:18px"><div class="body"><h3>기연과 신병 (모두 비사)</h3><p class="tag">기연은 우연히 만나는 큰 행운, 신병은 전설적인 무기예요. 이야기 속에서 직접 찾아내는 게 가장 큰 재미예요.</p><div class="secret"><button class="sbtn" aria-expanded="false">秘事 펼치기</button><div class="stext" id="kiyeonText"></div></div></div></div>
+
+</div></section>
+
+<section id="secret"><div class="wrap">
+<div class="kick">기연</div>
+<h2>기연과 신병이기</h2>
+<p class="intro">기연은 우연히 만나는 큰 행운, 신병이기는 전설로만 전해지는 물건이에요. 숨겨진 장소를 찾거나 귀한 물건을 손에 넣으면 그림과 함께 이야기가 크게 움직여요.</p>
+<div class="card" id="kiyeon"><div class="body"><p class="tag">전부 비사(秘事)예요. 미리 보면 재미가 줄어드니, 직접 찾아내고 싶다면 펼치지 마세요.</p><div class="secret"><button class="sbtn" aria-expanded="false">秘事 펼치기</button><div class="stext" id="kiyeonText"></div></div></div></div>
 </div></section>
 
 <section id="play"><div class="wrap">
@@ -277,7 +284,7 @@ $('elixirs').innerHTML=DATA.elixirs.filter(e=>e.g!=='등급 기준').map(e=>`<di
 /* arts */
 const AD={'이십사수매화검법':'검끝을 떨어 수십 개의 검영을 매화 꽃잎처럼 흩뿌리는 화산의 절기. 지금은 전반 12수만 전해진다.','자하신공':'보랏빛 양기를 단전에 모으는 화산의 심법. 성취가 높아지면 몸에 자색 기운이 돈다.','암향표':'매화 향처럼 기척을 흐리며 움직이는 화산의 경신법.','매화토염':'이십사수매화검법의 첫 초식. 검끝에 붉은 매화 한 송이를 피워낸다.','음양혼원공':'음과 양 두 기운을 함께 돌린다는 전설 속 심법. 실체를 본 자가 없다.','천마신공':'검은 마기로 주변의 기를 삼키는 마교 최고의 신공. 천마만이 완성했다고 전해진다.','혈영공':'피를 매개로 내력을 끌어올리는 금단의 마공.','북해 빙백신공':'극음의 한기로 주변을 얼리는 북해빙궁의 신공.','무당 태극검':'원을 그리며 상대의 힘을 흘리고, 그 힘으로 되받아치는 무당의 검법.','양의심법':'음양을 고르게 다스리는 무당의 심법.','항룡십팔장':'용이 포효하듯 장력을 앞으로 터뜨리는 개방 최강의 장법.','소림 역근경':'근골을 바꾸어 몸을 새로 빚는 소림 최고의 내공서.','남궁 창궁무애검법':'하늘을 가르듯 크고 곧은 검세로 정면을 압도하는 남궁세가의 검법.','사천당가 만천화우':'수십 개의 암기를 꽃비처럼 한꺼번에 쏟아내는 당가의 절기.','하북팽가 오호단문도':'다섯 호랑이가 문을 부수듯 내려찍는 팽가의 묵직한 도법.','곤륜 운룡대팔식':'공중에서 여덟 번 방향을 꺾는, 천하제일의 경신법.','점창 사일검법':'해를 떨어뜨린다는 쾌검. 한 번 뽑아 한 번에 벤다.','종남 천하삼십육검':'서른여섯 갈래의 검세를 부채꼴로 펼쳐 물러설 길을 막는 종남의 검법.','모용 이피지도 환시피신':'상대의 초식을 읽어 그대로 되돌려주는 모용세가의 절기.','공동 칠상권':'한 주먹에 일곱 겹의 내력을 담는 권법. 쓰는 자도 상처를 입는다.','마교 혈마검':'피로 물든 붉은 검기를 휘두르는 마교의 검법.'};
 const M=DATA.martial;
-$('arts').innerHTML=M.filter(m=>m.img).map(m=>`<div class="banner"><img loading="lazy" src="${esc(m.img)}" alt="${esc(m.n)}"><div class="body"><div class="tag">${esc(m.g)}${m.t&&m.t.includes('·')?' · '+esc(m.t):''}</div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${sec(m.s)}</div></div>`).join('');
+$('arts').innerHTML=M.filter(m=>m.img&&m.g!=='기연 장소'&&m.g!=='신병이기').map(m=>`<div class="banner"><img loading="lazy" src="${esc(m.img)}" alt="${esc(m.n)}"><div class="body"><div class="tag">${esc(m.g)}${m.t&&m.t.includes('·')?' · '+esc(m.t):''}</div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${sec(m.s)}</div></div>`).join('');
 $('kiyeonText').innerHTML=(DATA.okpae?`<img class="nat" style="border-radius:10px;margin-bottom:8px" src="${esc(DATA.okpae)}" alt="매화옥패">`:'')+M.filter(m=>m.g==='기연 장소'||m.g==='신병이기').map(m=>(m.img?`<img class="nat" width="700" height="391" loading="lazy" style="border-radius:10px;margin:14px 0 6px" src="${esc(m.img)}" alt="${esc(m.n)}">`:'')+`<p><b>${esc(m.n)}</b> ${esc(m.d)} ${esc(m.s)}</p>`).join('');
 /* glossary */
 const GL=[['강호','江湖','무림인들이 활동하는 세상 전체. "강호에 나간다" = 바깥세상으로 모험을 떠난다.'],['무림','武林','무공을 익힌 사람들의 세계. 강호와 거의 같은 뜻.'],['정파','正派','바른 길을 표방하는 문파들. 구파일방, 오대세가가 대표.'],['사파','邪派','거칠고 제멋대로지만 나름의 법도가 있는 무리. 산적, 수적, 흑도 문파.'],['마교 / 마도','魔敎','천마를 섬기는 집단과 그 길. 정파의 오랜 적.'],['구파일방','九派一幇','정파를 대표하는 아홉 문파와 거지들의 방파(개방).'],['오대세가','五大世家','무공으로 이름난 다섯 명문 가문. 남궁·모용·제갈·당가·팽가.'],['문파','門派','무공을 가르치고 전하는 단체. 학교이자 가문 같은 곳.'],['장문인','掌門人','문파의 우두머리. 세가에서는 가주라고 불러요.'],['장로','長老','문파의 원로. 계율, 재무, 약당 같은 일을 맡아요.'],['사부 / 제자','師父','스승과 그 가르침을 받는 사람.'],['사형·사저 / 사제·사매','師兄','같은 문파에서 먼저 들어온 선배(남·여) / 나중에 들어온 후배(남·여).'],['대사형','大師兄','같은 대(代)의 제자 중 맏이.'],['○대 제자','代','몇 번째 세대 제자인지. 숫자가 클수록 어린 세대예요.'],['속가제자','俗家弟子','출가하지 않고 집에 머물며 무공을 배우는 제자.'],['내공','內功','몸 안에 쌓인 기운. 이 이야기에선 "년"으로 셈해요(예: 내공 20년).'],['갑자','甲子','60년. "일 갑자 내공" = 내공 60년.'],['내력','內力','지금 꺼내 쓸 수 있는 내공. 쓰면 줄고 쉬면 차요.'],['단전','丹田','배꼽 아래, 내공이 모이는 자리.'],['운기조식','運氣調息','앉아서 기를 돌리며 호흡을 고르는 것. 내력 회복과 영약 흡수에 필요해요.'],['경맥 / 혈도','經脈 穴道','기가 흐르는 길과 그 위의 급소.'],['임독양맥','任督兩脈','몸 앞뒤를 도는 큰 기의 길. 이게 뚫리면 크게 강해져요.'],['주화입마','走火入魔','기를 잘못 돌려 몸이 망가지는 것. 심하면 폐인이 돼요.'],['초식','招式','무공의 한 동작, 한 수. "매화토염"이 초식 이름이에요.'],['절초','絶招','그 무공의 가장 강력한 필살기.'],['성(成)','成','무공을 얼마나 익혔는지. 1성~10성, 10성은 대성(완성).'],['검기','劍氣','칼끝에서 뿜어지는 기운. 일류 고수부터 써요.'],['검강','劍罡','기를 칼날처럼 단단히 뭉친 것. 초절정의 상징.'],['경신법 / 경공','輕身法','몸을 가볍게 해 빠르게 달리고 뛰는 무공.'],['심법','心法','내공을 쌓고 다루는 방법. 무공의 뿌리.'],['신공','神功','강력한 내공 심법을 높여 부르는 말.'],['장법 / 권법','掌法 拳法','손바닥으로 치는 무공 / 주먹으로 치는 무공.'],['비급','秘笈','무공을 적은 비밀 책.'],['영약','靈藥','내공을 늘려주는 귀한 약이나 약초.'],['내단','內丹','오래 산 영물(신비한 짐승) 몸속의 구슬. 먹으면 내공이 크게 늘어요.'],['기연','奇緣','우연히 만나는 큰 행운. 숨겨진 비급, 영약, 스승 등.'],['신병이기','神兵利器','전설적인 무기.'],['환골탈태','換骨奪胎','뼈와 몸이 새로 바뀌는 것. 초절정에 오를 때 일어나요.'],['반로환동','返老還童','늙은 몸이 젊어지는 것. 화경 고수만 시도할 수 있어요.'],['호법','護法','누군가 운기조식할 때 옆에서 지켜주고 도와주는 것.'],['점혈','點穴','손가락으로 혈도를 짚어 움직임을 막는 기술.'],['역용','易容','얼굴을 바꾸는 변장술.'],['고독','蠱毒','벌레를 이용한 독. 사람을 조종하기도 해요.'],['비무','比武','무공 실력을 겨루는 공식 대결.'],['무림맹','武林盟','정파 문파들의 연합 기구.'],['낭인','浪人','어디에도 속하지 않고 떠도는 무인.'],['표국 / 표사','鏢局','물건이나 사람을 지켜 운반하는 곳 / 그 호위무사.'],['객잔','客棧','여관 겸 주점. 강호 소문이 모이는 곳.'],['시진','時辰','옛 시간 단위. 1시진 = 약 2시간.'],['문 / 냥','文 兩','돈 단위. 동전(문) < 은자(냥) < 금자. 한 끼 30문, 하룻밤 1냥.']];
@@ -292,11 +299,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.que
 <script>
 (function(){var nav=document.querySelector('nav');
 function y(t){return t.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-6}
-document.querySelectorAll('nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+document.querySelectorAll('nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){clearInterval(window.__navIv);
 var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
 history.replaceState(null,'',a.getAttribute('href'));
 window.scrollTo({top:y(t),behavior:'smooth'});var n=0,last=-1;
-var iv=setInterval(function(){n++;var s=window.scrollY,d=Math.abs(s-y(t));
+clearInterval(window.__navIv);var iv=window.__navIv=setInterval(function(){n++;var s=window.scrollY,d=Math.abs(s-y(t));
 if(s===last&&d>3)window.scrollTo({top:y(t),behavior:'auto'});last=s;if(n>40)clearInterval(iv)},120);
 })})})();
 </script>
