@@ -248,7 +248,7 @@ const OV={'운암 진인(雲巖)':{n:'샘가의 노인',t:'정체 모를 술 취
 '옥접':{t:'순박한 시녀 / 22세',pre:'동창 첩보원. '},'매화검존':{t:'전대 화산 검존 / 실종'}};
 /* world */
 const ov=DATA.over;
-$('overview').innerHTML=ov.filter(o=>o.g==='세계'&&o.n!=='주인공의 시작점').map(o=>`<div class="card" style="margin-bottom:14px">${o.img?`<img class="nat" loading="lazy" src="${esc(o.img)}" alt="${esc(o.n)}">`:''}<div class="body"><h3>${esc(o.n)}</h3><p>${esc(o.d)}</p>${sec(o.s)}</div></div>`).join('');
+$('overview').innerHTML=ov.filter(o=>o.g==='세계'&&o.n!=='주인공의 시작점').map(o=>`<div class="card" style="margin-bottom:14px">${o.img?`<img class="nat" width="900" height="297" loading="lazy" src="${esc(o.img)}" alt="${esc(o.n)}">`:''}<div class="body"><h3>${esc(o.n)}</h3><p>${esc(o.d)}</p>${sec(o.s)}</div></div>`).join('');
 $('timeline').innerHTML=ov.filter(o=>o.g==='연표').map(o=>`<div class="ev"><div class="when">${esc(o.n)}</div><div>${esc(o.d)}</div>${o.s?`<div class="secret" style="max-width:30em">${sec(o.s).slice(20,-6)}</div>`:''}</div>`).join('');
 /* realm ladder */
 const YR={'삼류':0,'이류':10,'일류':20,'절정':40,'초절정':60,'화경(化境)':120,'현경(玄境)':180,'생사경(生死境)':240};
@@ -256,7 +256,7 @@ const rl=DATA.realm.filter(r=>r.g==='경지');
 $('ladder').innerHTML=rl.map(r=>{const y=YR[r.n]??0;const w=Math.max(4,y/240*100);return `<div class="rung"><div class="nm">${esc(r.n.replace(/\(.*\)/,''))}</div><div class="bar"><div class="fill" style="width:${w}%"></div><div class="txt"><span class="yr">${y?y+'년~':'0년~'}</span> ${esc(r.d)}${r.s?' <button class="sbtn" style="width:auto;display:inline;padding:4px 8px;min-height:0;margin-left:4px" aria-expanded="false">秘事</button><span class="stext">'+esc(r.s)+'</span>':''}</div></div></div>`}).join('');
 $('realmx').innerHTML=DATA.realm.filter(r=>r.g==='용어').map(r=>`<div class="card"><div class="body"><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></div></div>`).join('');
 /* sects */
-$('sects').innerHTML=DATA.sect.map(s=>`<div class="card">${s.img?`<img class="nat" loading="lazy" src="${esc(s.img)}" alt="${esc(s.n)}">`:''}<div class="body"><div class="tag">${esc(s.g)} · ${esc(s.t)}</div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>${sec(s.s)}</div></div>`).join('');
+$('sects').innerHTML=DATA.sect.map(s=>`<div class="card">${s.img?`<img class="nat" width="900" height="502" loading="lazy" src="${esc(s.img)}" alt="${esc(s.n)}">`:''}<div class="body"><div class="tag">${esc(s.g)} · ${esc(s.t)}</div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>${sec(s.s)}</div></div>`).join('');
 /* people */
 const P=DATA.chars.map(c=>{const o=OV[c.n]||{};return {...c,n:o.n||c.n,t:o.t||c.t,d:o.d||c.d,s:(o.pre||'')+(c.s||'')}});
 const groups=['전체',...new Set(P.map(c=>c.g))];let pg='전체';
@@ -288,6 +288,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sbtn');if(!b)re
 /* petals */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.querySelector('.hero');for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.left=(10+Math.random()*95)+'%';p.style.top=(-5-Math.random()*20)+'%';p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.transform='scale('+(.6+Math.random()*.8)+')';h.appendChild(p)}}
 }
+</script>
+<script>
+(function(){var nav=document.querySelector('nav');
+function y(t){return t.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-6}
+document.querySelectorAll('nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+history.replaceState(null,'',a.getAttribute('href'));
+window.scrollTo({top:y(t),behavior:'smooth'});var n=0,last=-1;
+var iv=setInterval(function(){n++;var s=window.scrollY,d=Math.abs(s-y(t));
+if(s===last&&d>3)window.scrollTo({top:y(t),behavior:'auto'});last=s;if(n>40)clearInterval(iv)},120);
+})})})();
 </script>
 </body>
 </html>
